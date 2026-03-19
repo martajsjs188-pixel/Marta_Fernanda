@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html idioma="en">
+
+<cabeza>
+  <meta conjunto de caracteres="UTF-8">
+  <meta nombre="ventana gráfica"contenido="ancho=ancho-del-dispositivo, escala-inicial=1.0">
+  <título>🏍️ Moto Scroll</título>
+  <estilo>
+    *,
+    *::antes,
+    *::después{
+      tamaño de la caja:caja de borde;
+    }
+
+    cuerpo{
+      margen: 0;
+    }
+
+    imagen{
+      ancho: 100VW;
+      altura: 100dvh;
+      ajuste del objeto:cubrir;
+      posición:fijado;
+    }
+
+    principal{
+      altura: 300dvh;
+    }
+
+    encabezamiento{
+      fondo: gradiente lineal(40grados, #ba3816, #a41705 40%);
+      ancho: 300píxeles;
+      altura: 300píxeles;
+      radio de borde: 1000píxeles;
+      posición:absoluto;
+      arriba: 0;
+      izquierda: 50%;
+      transformar: traducirX(-50%);
+      índice z: 1;
+      margen superior: -230píxeles;
+      mostrar:doblar;
+      alinear elementos:extremo flexible;
+      justificar-contenido:centro;
+      animación:deslizar hacia abajo1500EMsalida gradual;
+
+      imagen{
+        ancho: 130píxeles;
+        margen: 0auto;
+        altura:auto;
+        margen inferior: 30píxeles;
+      }
+    }
+
+    @fotogramasclavedeslizar hacia abajo {
+      de{
+        transformar: traducir3d(-50%, -100%, 0);
+        opacidad: 0;
+      }
+
+      a{
+        transformar: traducir3d(-50%, 0, 0);
+        opacidad: 1;
+      }
+    }
+  </estilo>
+
+  <guion tipo="módulo">
+    importar { imágenes } de './images.js'
+
+    constante principal = documento.selector de consulta('principal')
+    constante MÁXIMO_FOTOGRAMAS = 151
+    dejar Fotograma actual = 0
+
+    función actualizarImagen(marco = 0) {
+      constante src = imágenes[marco].pag
+      imagen.src = src
+    }
+
+    // inicializar con la primera imagen
+    constante imagen = documento.crearElemento('imagen')
+    // agregar imagen al elemento principal
+    principal.agregarHijo(imagen)
+    actualizarImagen(Fotograma actual)
+
+    // Altura máxima del scroll
+    dejar desplazamiento máximo = documento.elemento del documento.Altura de desplazamiento - ventana.altura interior;
+
+    ventana.agregarOyenteDeEventos('cambiar tamaño', () => {
+      desplazamiento máximo = documento.elemento del documento.Altura de desplazamiento - ventana.altura interior;
+    });
+
+    dejar Actualización del último fotograma = 0
+
+    ventana.agregarOyenteDeEventos('voluta', () => {
+      si (Fecha.ahora() - Actualización del último fotograma < 1) devolver verdadero
+      // Actualizamos el contador
+      Actualización del último fotograma = Fecha.ahora()
+      // Posición actual del scroll
+      constante posición de desplazamiento = ventana.scrollY
+      // Calcular el porcentaje del desplazamiento
+      constante Fracción de desplazamiento = posición de desplazamiento / desplazamiento máximo;
+      // ¿Qué frame le toca?
+      constante marco = Matemáticas.piso(Fracción de desplazamiento * MÁXIMO_FOTOGRAMAS)
+      // nos evitemos algo de trabajo cuando
+      // al hacer scroll, el frame que le toca es el mismo
+      // que ya tenía
+      si (Fotograma actual !== marco) {
+        // creamos el id del nombre del archivo
+        actualizarImagen(marco)
+        Fotograma actual = marco
+      }
+    });
+  </guion>
+</cabeza>
+
+<cuerpo>
+  <principal>
+    <encabezamiento>
+      <imagen src="logo.png"alt="Ichiban - Tu camino hacia la libertad"/>
+    </encabezamiento>
+  </principal>
+</cuerpo>
+
+</html>
